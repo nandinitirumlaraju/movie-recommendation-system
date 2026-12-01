@@ -1,0 +1,26 @@
+# Dataset files are downloaded or supplied locally.
+data/
+
+# Python bytecode and notebook checkpoints.
+__pycache__/
+**/__pycache__/
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Virtual environments.
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+
+# Temporary and editor files.
+*.tmp
+*.temp
+*.part
+*.swp
+*.swo
+*~
+*.bak
+Thumbs.db
+.DS_Store
