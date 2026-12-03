@@ -11,6 +11,8 @@ user-rating split.
 - Cleans movie titles and genre indicators.
 - Explores rating and genre distributions with Matplotlib charts.
 - Recommends the top 10 genre-similar movies for a movie title.
+- Provides a searchable Streamlit app with adjustable recommendation counts
+  and similarity scores.
 - Handles empty, unknown, and ambiguous titles with readable messages.
 - Evaluates personalized recommendations against held-out ratings using
   Precision@10, Recall@10, Hit Rate@10, and catalog coverage.
@@ -20,14 +22,17 @@ user-rating split.
 ## Project files
 
 - `project.ipynb` — explained, end-to-end notebook.
-- `requirements.txt` — notebook and data-analysis dependencies.
+- `app.py` — Streamlit application using the notebook's genre-based cosine
+  similarity method.
+- `requirements.txt` — app, notebook, and data-analysis dependencies.
 - `data/raw/` — location for the downloaded archive and extracted dataset.
 
-The notebook downloads the official MovieLens 100K archive into `data/raw/`
-on its first run if it is not already present. If automatic download is blocked
-by network or certificate settings, download `ml-100k.zip` from the official
-[GroupLens MovieLens 100K page](https://grouplens.org/datasets/movielens/100k/)
-and place it in `data/raw/`. The notebook will extract it there.
+The app and notebook prefer the extracted dataset in `data/raw/ml-100k/`, then
+the local `data/raw/ml-100k.zip` archive. If neither is available, they retrieve
+the official MovieLens 100K archive over HTTPS. SSL certificate verification
+remains enabled. If network access is unavailable, download `ml-100k.zip` from
+the official [GroupLens MovieLens 100K page](https://grouplens.org/datasets/movielens/100k/)
+and place it in `data/raw/`.
 
 ## Setup and run
 
@@ -35,13 +40,37 @@ Python 3.10 or later is recommended. From this project directory:
 
 ```powershell
 python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+The original notebook is unchanged and can still be run separately:
+
+```powershell
 jupyter notebook project.ipynb
 ```
 
 Alternatively, open `project.ipynb` in VS Code, select an available Python
 kernel with the listed dependencies, and run the notebook from top to bottom.
-The model uses only CPU-friendly NumPy, pandas, and Matplotlib operations; it
-does not require a GPU or scikit-learn.
+The recommender uses CPU-friendly NumPy and pandas operations; it does not
+require a GPU or scikit-learn.
+
+## Deploy on Streamlit Community Cloud
+
+1. Push this project folder to a GitHub repository when you are ready to publish.
+   The app does not require the dataset to be committed: `data/` is excluded by
+   the existing `.gitignore`.
+2. In [Streamlit Community Cloud](https://share.streamlit.io/), create an app
+   from that repository and select `app.py` as the entry point (or use the
+   project-relative path if the project is inside a larger repository).
+3. Deploy. The dependencies are read from this folder's `requirements.txt`.
+   When no local dataset is present, the app downloads the official MovieLens
+   100K ZIP over HTTPS on its first load and caches the processed data for the
+   session.
+
+If the deployment environment cannot reach the GroupLens download host, provide
+the dataset through a deployment-appropriate data source or include the
+official ZIP in the app repository. No secrets or credentials are required by
+this application.
 
 ## Method
 
